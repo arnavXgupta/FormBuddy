@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Buddy Options</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 2.5rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.125rem;
+            color: #6b7280;
+        }
+
+        .form-section {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 768px) {
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            display: block;
+            color: #4b5563;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+            background-color: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .input-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        #status {
+            color: #059669;
+            font-weight: 500;
+            margin-right: 1rem;
+        }
+
+        .save-button {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .save-button:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        .save-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px #93c5fd;
+        }
+
+        .api-key-section {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+            border: 2px solid #e0e7ff;
+            background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+        }
+
+        .api-key-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .api-key-section h2::before {
+            content: "🤖";
+            font-size: 1.25rem;
+        }
+
+        .api-key-section p {
+            color: #6b7280;
+            font-size: 0.975rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .api-key-section label {
+            display: block;
+            color: #4b5563;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .api-key-section input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            background-color: white;
+            font-family: 'Inter', monospace;
+        }
+
+        .api-key-section input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .api-key-section input::placeholder {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .api-note {
+            margin-top: 0.75rem;
+            padding: 0.75rem 1rem;
+            background-color: #f0f9ff;
+            border: 1px solid #0284c7;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: #0369a1;
+            line-height: 1.5;
+        }
+
+        .api-note a {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .api-note a:hover {
+            color: #0369a1;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.875rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            #status {
+                margin-right: 0;
+                text-align: center;
+            }
+
+            .save-button {
+                width: 100%;
+            }
+
+            .api-key-section {
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .api-key-section h2 {
+                font-size: 1.25rem;
+            }
+
+            .api-key-section p {
+                font-size: 0.875rem;
+            }
+
+            .api-note {
+                padding: 0.625rem;
+                font-size: 0.8125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form Buddy Settings</h1>
+            <p>Enter your information below. It will be saved securely and used to autofill forms.</p>
+        </header>
+
+        <div class="api-key-section">
+            <h2>AI Enhancement (Gemini API)</h2>
+            <p>For smarter, context-aware form filling, provide your Google AI Studio API Key. This is optional but highly recommended.</p>
+            <label for="apiKey">Google AI Studio API Key:</label>
+            <input type="password" id="apiKey" placeholder="Enter your Gemini API Key">
+            <div class="api-note">
+                Your key is stored locally and is never shared. Get one for free from <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.
+            </div>
+        </div>
+
+        <form id="detailsForm">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="grid grid-cols-2">
+                    <div class="input-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname">
+                    </div>
+                    <div class="input-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName">
+                    </div>
+                    <div class="input-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName">
+                    </div>
+                    <div class="input-group">
+                        <label for="rollno">Roll Number</label>
+                        <input type="text" id="rollno">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email">
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender (e.g., Male, Female)</label>
+                        <input type="text" id="gender">
+                    </div>
+                    <div class="input-group">
+                        <label for="dob">Date of Birth (DD/MM/YYYY)</label>
+                        <input type="text" id="dob">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Academic Information</h2>
+                <div class="grid grid-cols-2">
+                    <div class="input-group">
+                        <label for="college">College/University Name</label>
+                        <input type="text" id="college">
+                    </div>
+                    <div class="input-group">
+                        <label for="degree">Degree (e.g., B.Tech, B.E.)</label>
+                        <input type="text" id="degree">
+                    </div>
+                    <div class="input-group">
+                        <label for="branch">Branch/Major</label>
+                        <input type="text" id="branch">
+                    </div>
+                    <div class="input-group">
+                        <label for="cgpa">Current CGPA/GPA</label>
+                        <input type="text" id="cgpa">
+                    </div>
+                    <div class="input-group">
+                        <label for="gradYear">Graduation Year</label>
+                        <input type="text" id="gradYear">
+                    </div>
+                    <div class="input-group">
+                        <label for="backlogs">Active Backlogs (e.g., 0, No)</label>
+                        <input type="text" id="backlogs">
+                    </div>
+                    <div class="input-group">
+                        <label for="tenthPercentage">10th Percentage/Grade</label>
+                        <input type="text" id="tenthPercentage">
+                    </div>
+                    <div class="input-group">
+                        <label for="twelfthPercentage">12th Percentage/Grade</label>
+                        <input type="text" id="twelfthPercentage">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Links Section -->
+            <div class="form-section">
+                <h2 class="section-title">Professional Links</h2>
+                <div class="grid grid-cols-2">
+                    <div class="input-group">
+                        <label for="resumeLink">Resume URL</label>
+                        <input type="url" id="resumeLink" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div class="input-group">
+                        <label for="linkedin">LinkedIn Profile URL</label>
+                        <input type="url" id="linkedin">
+                    </div>
+                    <div class="input-group">
+                        <label for="github">GitHub Profile URL</label>
+                        <input type="url" id="github">
+                    </div>
+                    <div class="input-group">
+                        <label for="portfolio">Portfolio/Website URL</label>
+                        <input type="url" id="portfolio">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="button-container">
+                <div id="status"></div>
+                <button type="submit" class="save-button">
+                    Save Details
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            width: 250px;
+            padding: 1rem;
+            background-color: black;
+        }
+        .head{
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            color: white;
+            font-size: 1.25rem;
+            text-align: center;
+        }
+        .content{
+            color: white;
+            text-align: center;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            font-family: 'Georgia', serif;
+            font-weight: 500;
+        }
+        #optionsButton {
+            background-color: gray;
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #optionsButton:hover {
+            background-color: rgb(0, 79, 143);
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1 class="head">Form Buddy</h1>
+        <p class="content">Your friendly form-filling assistant.</p>
+        
+        <button id="optionsButton">
+            Edit My Details
+        </button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
